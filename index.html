@@ -1,95 +1,264 @@
 <!DOCTYPE html>
-
 <html lang="pl">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ksawery Tomczak · matematyka i literatura</title>
+<meta name="description" content="Ksawery Tomczak, klasa maturalna II LO w Gorzowie Wielkopolskim. Publikacje naukowe, poezja, proza i eseje o matematyce.">
+<meta property="og:title" content="Ksawery Tomczak · matematyka i literatura">
+<meta property="og:description" content="Publikacje naukowe, poezja, proza i eseje o matematyce.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://dxavvv.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ea; --card:#fffdf8; --ink:#1d1b2e; --muted:#625e73; --line:#e3dccd;
+    --accent:#4b3fd1; --accent2:#c2532f;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0f0e17;--card:#181726;--ink:#eeeaf6;--muted:#a19db5;--line:#2b2940;--accent:#9d93ff;--accent2:#ff9b73}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(1040px,100% - 40px);margin-inline:auto}
 
-    <meta charset="UTF-8">
+  nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;flex-wrap:wrap}
+  nav .logo{font:600 1.35rem var(--serif);text-decoration:none}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  nav ul a{text-decoration:none;color:var(--muted);font-size:.92rem}
+  nav ul a:hover{color:var(--accent)}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:48px 0 72px}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+  h1{font:400 clamp(3rem,8vw,5.6rem)/1 var(--serif);letter-spacing:-.025em;margin:18px 0 24px}
+  h1 em{color:var(--accent);font-weight:300}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:34em}
+  .btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:11px 22px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:.93rem;transition:.2s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.main{background:var(--ink);color:var(--bg)}
+  .btn.main:hover{background:var(--accent);color:var(--bg)}
+  figure{text-align:center}
+  canvas{width:100%;aspect-ratio:1;max-width:420px}
+  figcaption{font:italic .9rem var(--serif);color:var(--muted)}
 
-    <title>Łamigłówki logiczne</title>
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font:400 clamp(2rem,4.5vw,2.8rem)/1.15 var(--serif);margin-bottom:28px}
+  .two{display:grid;grid-template-columns:1.3fr .7fr;gap:40px}
+  .two p+p{margin-top:14px}
+  dl{display:grid;gap:14px}
+  dt{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  dd{font:500 1.05rem var(--serif)}
 
-    <link rel="stylesheet" href="style.css">
+  .papers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px}
+  .paper h3{font:500 1.5rem/1.25 var(--serif)}
+  .meta{font-size:.85rem;color:var(--muted)}
+  .links{display:flex;gap:18px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+  .links a{color:var(--accent);font-weight:600;font-size:.9rem;text-underline-offset:4px}
 
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filters button{font:500 .88rem var(--sans);padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+  .filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .works{list-style:none}
+  .works li{border-bottom:1px solid var(--line)}
+  .works li[hidden]{display:none}
+  .works a{display:grid;grid-template-columns:90px 1fr 80px;gap:16px;align-items:baseline;padding:18px 4px;text-decoration:none;transition:padding .2s}
+  .works a:hover{padding-left:14px}
+  .works a:hover .t{color:var(--accent)}
+  .num{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .t{font:400 1.3rem/1.35 var(--serif)}
+  .kind{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);text-align:right}
+
+  .note{margin-top:24px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .hero,.two,.papers{grid-template-columns:1fr}
+    .hero{padding-top:24px}
+    .works a{grid-template-columns:1fr auto;gap:2px 12px}
+    .works .t{grid-column:1/-1;grid-row:1}
+  }
+</style>
 </head>
-
 <body>
 
-    <canvas id="bgCanvas"></canvas>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#publikacje">Publikacje</a></li>
+      <li><a href="#teksty">Teksty</a></li>
+      <li><a href="#linki">Linki</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <div class="home-container">
-
-        <header>
-
-            <h1>🧩 Łamigłówki logiczne</h1>
-
-            <p class="subtitle">Wybierz grę i wytęż umysł</p>
-
-        </header>
-
-
-
-        <main class="games-grid">
-
-            <a href="games/od0do9/index.html" class="game-card">
-
-                <div class="card-icon">🔢</div>
-
-                <h2>OD (0) DO (9)</h2>
-
-                <p>Cyfry 0–9, unikalne w wierszach, bez sąsiedztwa identycznych w kolumnach. Sumy kolumn jako podpowiedzi.</p>
-
-                <span class="card-btn">Graj →</span>
-
-            </a>
-
-
-
-            <a href="games/sudoku/index.html" class="game-card">
-
-                <div class="card-icon">🧮</div>
-
-                <h2>Sudoku</h2>
-
-                <p>Klasyczna łamigłówka 9×9. Wypełnij planszę tak, aby w każdym wierszu, kolumnie i bloku 3×3 znalazły się cyfry od 1 do 9.</p>
-
-                <span class="card-btn">Graj →</span>
-
-            </a>
-
-
-
-            <!-- Miejsce na kolejne łamigłówki -->
-
-            <div class="game-card coming-soon">
-
-                <div class="card-icon">🔜</div>
-
-                <h2>Wkrótce…</h2>
-
-                <p>Nowe wyzwania już w przygotowaniu.</p>
-
-                <span class="card-btn disabled">Już niedługo</span>
-
-            </div>
-
-        </main>
-
-
-
-        <footer>
-
-            <p>Miłego rozwiązywania!</p>
-
-        </footer>
-
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Gorzów Wielkopolski · klasa maturalna</p>
+      <h1>Ksawery<br><em>Tomczak</em></h1>
+      <p class="lead">Matematyka i literatura w jednym miejscu: prace o twierdzeniach, wiersze o dowodach i opowiadania, w których nieskończoność ma recepcję.</p>
+      <div class="btns">
+        <a class="btn main" href="#publikacje">Zobacz publikacje</a>
+        <a class="btn" href="#teksty">Poczytaj teksty</a>
+      </div>
     </div>
+    <figure>
+      <canvas id="mobius" role="img" aria-label="Obracająca się wstęga Möbiusa z wędrującym po niej punktem"></canvas>
+      <figcaption>Wstęga Möbiusa: jedna strona, jedna mrówka.</figcaption>
+    </figure>
+  </div>
 
+  <section id="o-mnie">
+    <h2>O mnie</h2>
+    <div class="two">
+      <div>
+        <p>Uczę się w II Liceum Ogólnokształcącym im. Marii Skłodowskiej-Curie w Gorzowie Wielkopolskim, w klasie maturalnej.</p>
+        <p>Interesuje mnie to, co dzieje się na styku ścisłego rozumowania i języka. Piszę zarówno teksty matematyczne, jak i poezję, prozę oraz eseje, w których pojęcia takie jak dowód, graf czy moc zbioru dostają drugie, literackie życie.</p>
+        <p>Pełnię też funkcję redaktora naczelnego internetowego czasopisma <a href="https://asymptote.pl/">Asymptote</a> (ISSN 3072-4929), które łączy matematykę, literaturę i poezję.</p>
+      </div>
+      <dl>
+        <div><dt>Szkoła</dt><dd>II LO, Gorzów Wlkp.</dd></div>
+        <div><dt>Etap</dt><dd>Klasa maturalna</dd></div>
+        <div><dt>Redakcja</dt><dd>Asymptote, redaktor naczelny</dd></div>
+        <div><dt>Obszary</dt><dd>Matematyka · poezja · proza · esej</dd></div>
+      </dl>
+    </div>
+  </section>
 
+  <section id="publikacje">
+    <h2>Publikacje naukowe</h2>
+    <div class="papers">
+      <article class="paper">
+        <p class="meta">Journal of Humanistic Mathematics · 16(2), s. 430–432 · 2026</p>
+        <h3 lang="en">The Logic of Leaves: Mathematical Poems and Graphs</h3>
+        <p>Sześć wierszy zestawionych z formalną matematyką: dowodem, teorią mnogości, kombinatoryką, teorią grafów i mocą zbiorów. Całość zamyka narysowane w TikZ drzewo wszystkich partycji liczby 5.</p>
+        <p class="meta">DOI: 10.5642/jhummath.CQZI8293</p>
+        <div class="links">
+          <a href="https://scholarship.claremont.edu/jhm/vol16/iss2/24">Strona artykułu →</a>
+          <a href="https://scholarship.claremont.edu/cgi/viewcontent.cgi?article=2325&amp;context=jhm">PDF →</a>
+        </div>
+      </article>
+      <article class="paper">
+        <p class="meta">Acta Universitatis Apulensis: Mathematics–Informatics · nr 95 · 2024</p>
+        <h3 lang="en">Solutions to Selected Open Problems on Greedy Algorithms in Quasi-Banach Spaces</h3>
+        <p>Praca z analizy funkcjonalnej o algorytmach zachłannych w przestrzeniach quasi-Banacha.</p>
+        <div class="links">
+          <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=pl&amp;user=pa36fjAAAAAJ&amp;citation_for_view=pa36fjAAAAAJ:zYLM7Y9cAGgC">Google Scholar →</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <section id="teksty">
+    <h2>Teksty w „Asymptote”</h2>
+    <div class="filters" role="group" aria-label="Filtruj teksty">
+      <button type="button" data-f="all" aria-pressed="true">Wszystkie</button>
+      <button type="button" data-f="poezja" aria-pressed="false">Poezja</button>
+      <button type="button" data-f="proza" aria-pressed="false">Proza</button>
+      <button type="button" data-f="esej" aria-pressed="false">Eseje</button>
+    </div>
+    <ul class="works">
+      <li data-k="proza"><a href="https://asymptote.pl/issues/07-2026/proza/KT_PR07_2026_ZD.html"><span class="num">nr 07/2026</span><span class="t">Zmień drzwi</span><span class="kind">proza</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/06-2026/poezja/KT_PO06_2026_DDE.html"><span class="num">nr 06/2026</span><span class="t">Dzień dobry, Eulerze</span><span class="kind">poezja</span></a></li>
+      <li data-k="proza"><a href="https://asymptote.pl/issues/06-2026/proza/KT_PR06_2026_HH.html"><span class="num">nr 06/2026</span><span class="t">Nocna zmiana w hotelu Hilberta</span><span class="kind">proza</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/04-2026/poezja/KT_PO04_2026_SED.html"><span class="num">nr 04/2026</span><span class="t">Sito Eratostenesa w dziekanacie</span><span class="kind">poezja</span></a></li>
+      <li data-k="proza"><a href="https://asymptote.pl/issues/04-2026/proza/KT_PR04_2026_WM.html"><span class="num">nr 04/2026</span><span class="t">Jednostronna: zapiski mrówki ze wstęgi Möbiusa</span><span class="kind">proza</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/03-2026/poezja/KT_PO03_2026_D.html"><span class="num">nr 03/2026</span><span class="t">Dowód</span><span class="kind">poezja</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/02-2026/poezja/KT_PO02_2026_PP.html"><span class="num">nr 02/2026</span><span class="t">Poemat pierwszych: okienko 0</span><span class="kind">poezja</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/02-2026/poezja/KT_PO02_2026_RER.html"><span class="num">nr 02/2026</span><span class="t">Raport z epsylonu rzeczywistości</span><span class="kind">poezja</span></a></li>
+      <li data-k="proza"><a href="https://asymptote.pl/issues/02-2026/proza/KT_PR02_2026_ODPK.html"><span class="num">nr 02/2026</span><span class="t">Oscylator: dziennik pojedynczej komórki z gry w życie Conwaya</span><span class="kind">proza</span></a></li>
+      <li data-k="esej"><a href="https://asymptote.pl/issues/01-2026/eseje/KT_E01_2026_LSM.html"><span class="num">nr 01/2026</span><span class="t">Knajpiane dowody: Lwowska Szkoła Matematyczna jako fenomen kultury kawiarnianej</span><span class="kind">esej</span></a></li>
+      <li data-k="poezja"><a href="https://asymptote.pl/issues/01-2026/poezja/KT_PO01_2026_CF.html"><span class="num">nr 01/2026</span><span class="t">Ciąg Fibonacciego w kolejce do okienka ZUS: poemat rekurencyjny z elementami teorii kolejek</span><span class="kind">poezja</span></a></li>
+      <li data-k="proza"><a href="https://asymptote.pl/issues/01-2026/proza/KT_PR01_2026_TDWS.html"><span class="num">nr 01/2026</span><span class="t">Topologia dziur w serze</span><span class="kind">proza</span></a></li>
+    </ul>
+  </section>
 
+  <section id="linki">
+    <h2>Gdzie mnie znaleźć</h2>
+    <div class="btns">
+      <a class="btn main" href="https://scholar.google.com/citations?user=pa36fjAAAAAJ&amp;hl=pl">Google Scholar</a>
+      <a class="btn" href="https://asymptote.pl/">Asymptote</a>
+      <a class="btn" href="https://github.com/dxavvv">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 jest jeszcze coś do napisania.</span>
+</footer>
+
+<script>
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.works li').forEach(li => li.hidden = b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f);
+  }));
+
+  // Wstęga Möbiusa rysowana jako siatka linii w rzucie perspektywicznym
+  const c = document.getElementById('mobius'), g = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU = Math.PI * 2;
+  let size = 0;
+
+  function resize() {
+    size = c.clientWidth;
+    const d = devicePixelRatio || 1;
+    c.width = c.height = size * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    if (still) draw(0);
+  }
+
+  function point(u, v, a) {
+    const r = 1 + v * Math.cos(u / 2);
+    const x = r * Math.cos(u), y = r * Math.sin(u), z = v * Math.sin(u / 2);
+    const x1 = x * Math.cos(a) - y * Math.sin(a), y1 = x * Math.sin(a) + y * Math.cos(a);
+    const tilt = 1.05;
+    const y2 = y1 * Math.cos(tilt) - z * Math.sin(tilt), z2 = y1 * Math.sin(tilt) + z * Math.cos(tilt);
+    const s = size * .31 * 4 / (4 + z2);
+    return [size / 2 + x1 * s, size / 2 + y2 * s];
+  }
+
+  function path(pts) {
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p));
+    g.stroke();
+  }
+
+  function draw(t) {
+    const css = getComputedStyle(document.documentElement);
+    const a = t * .00018, W = .42;
+    g.clearRect(0, 0, size, size);
+    g.strokeStyle = css.getPropertyValue('--accent');
+    g.lineWidth = 1;
+    g.globalAlpha = .45;
+    for (let i = 0; i < 90; i++) path([point(i / 90 * TAU, -W, a), point(i / 90 * TAU, W, a)]);
+    for (let j = -2; j <= 2; j++) {
+      g.globalAlpha = Math.abs(j) === 2 ? 1 : .3;
+      // brzeg wstęgi zamyka się dopiero po dwóch okrążeniach
+      path(Array.from({length: 121}, (_, i) => point(i / 120 * TAU, j / 2 * W, a)));
+    }
+    g.globalAlpha = 1;
+    g.fillStyle = css.getPropertyValue('--accent2');
+    g.beginPath();
+    g.arc(...point((t * .0006) % (TAU * 2), W * .5, a), 6, 0, TAU);
+    g.fill();
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  if (!still) requestAnimationFrame(function loop(t) { draw(t); requestAnimationFrame(loop); });
+</script>
 </body>
-
 </html>

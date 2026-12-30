@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test pierwszości · Ksawery Tomczak</title>
+<meta name="description" content="Wpisz liczbę i sprawdź, czy jest pierwsza. Do tego wszystkie dzielniki i rozkład na czynniki.">
+<meta property="og:title" content="Test pierwszości · Ksawery Tomczak">
+<meta property="og:description" content="Wpisz liczbę i sprawdź, czy jest pierwsza. Do tego wszystkie dzielniki i rozkład na czynniki.">
+<meta property="og:url" content="https://dxavvv.github.io/projekty/test-pierwszosci.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#o-mnie">O mnie</a></li>
+      <li><a href="../#publikacje">Publikacje</a></li>
+      <li><a href="../#teksty">Teksty</a></li>
+      <li><a href="./" aria-current="true">Projekty</a></li>
+      <li><a href="../#linki">Linki</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <a class="back" href="./">← Wszystkie projekty</a>
+  <p class="eyebrow">Narzędzie w przeglądarce · JavaScript</p>
+  <h1>Test pierwszości</h1>
+  <p class="lead">Wpisz liczbę i sprawdź, czy jest pierwsza. Do tego wszystkie dzielniki i rozkład na czynniki.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>JavaScript</li><li>HTML i CSS</li><li>bez zależności</li><li>MIT</li></ul></div>
+  <div class="btns"><a class="btn main" href="https://dxavvv.github.io/prime-number-tester/">Wypróbuj</a><a class="btn" href="https://github.com/dxavvv/prime-number-tester">Kod na GitHubie</a></div>
+</div>
+<section>
+<h2>Co pokazuje</h2>
+<div class="features"><div class="feature"><h3>Pierwsza czy złożona</h3><p>Osobno obsłużone 0 i 1, które nie są ani jednym, ani drugim w zwykłym sensie.</p></div><div class="feature"><h3>Wszystkie dzielniki</h3><p>Lista dzielników wraz z ich liczbą.</p></div><div class="feature"><h3>Rozkład na czynniki</h3><p>Zapis potęgowy, na przykład 360 = 2³ · 3² · 5.</p></div><div class="feature"><h3>Historia</h3><p>Sześć ostatnio sprawdzonych liczb, zapamiętanych w przeglądarce.</p></div></div>
+</section><section>
+<h2>Jak to działa</h2>
+<div class="prose">
+<p>Wystarczy szukać dzielników do √n: jeśli <code>n = a · b</code>, to mniejszy z czynników nie przekracza pierwiastka. Po wykluczeniu dwójki sprawdzane są już tylko liczby nieparzyste. Zakres kończy się na największej liczbie całkowitej, którą JavaScript przechowuje dokładnie (około 9 biliardów).</p>
+</div>
+<pre>function isPrime(n) {
+    if (n &lt; 2) return false;
+    if (n === 2) return true;
+    if (n % 2 === 0) return false;
+    const limit = Math.floor(Math.sqrt(n));
+    for (let i = 3; i &lt;= limit; i += 2) {
+        if (n % i === 0) return false;
+    }
+    return true;
+}</pre>
+</section><section>
+<h2>Przykład dla 360</h2>
+<div class="narrow"><a href="../assets/projekty/prime.png"><img class="shot" src="../assets/projekty/prime.png" width="900" height="1100" alt="Wynik dla liczby 360: dzielniki i rozkład na czynniki" loading="lazy"></a></div>
+</section>
+<div class="pager">
+  <a href="diamentowy-indeks-agh.html">← Diamentowy Indeks AGH</a>
+  <a href="edytor-latex.html">Edytor LaTeX →</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 jest jeszcze coś do napisania.</span>
+</footer>
+</body>
+</html>

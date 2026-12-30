@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kvarz · Ksawery Tomczak</title>
-<meta name="description" content="Szybki i czytelny emulator Game Boy Advance, napisany w całości w bezpiecznym Ruście.">
+<meta name="description" content="Emulator Game Boy Advance napisany w Ruście, bez ani jednego bloku unsafe.">
 <meta property="og:title" content="Kvarz · Ksawery Tomczak">
-<meta property="og:description" content="Szybki i czytelny emulator Game Boy Advance, napisany w całości w bezpiecznym Ruście.">
+<meta property="og:description" content="Emulator Game Boy Advance napisany w Ruście, bez ani jednego bloku unsafe.">
 <meta property="og:url" content="https://dxavvv.github.io/projekty/kvarz.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,19 +34,19 @@
   <a class="back" href="./">← Wszystkie projekty</a>
   <p class="eyebrow">Emulator · Rust</p>
   <h1>Kvarz</h1>
-  <p class="lead">Szybki i czytelny emulator Game Boy Advance, napisany w całości w bezpiecznym Ruście.</p>
+  <p class="lead">Emulator Game Boy Advance napisany w Ruście, bez ani jednego bloku unsafe.</p>
   <div style="margin-top:20px"><ul class="tags"><li>Rust</li><li>egui</li><li>GPL-3.0</li><li>Windows · Linux · macOS</li></ul></div>
   <div class="btns"><a class="btn main" href="https://github.com/dxavvv/kvarz-gba/releases/latest">Pobierz</a><a class="btn" href="https://dxavvv.github.io/kvarz-gba/">Strona projektu</a><a class="btn" href="https://github.com/dxavvv/kvarz-gba">Kod na GitHubie</a></div>
 </div>
-<div class="stats"><div class="stat"><b>6546/7002</b><span>testów pakietu mGBA zaliczonych</span></div><div class="stat"><b>0</b><span>bloków <code>unsafe</code></span></div><div class="stat"><b>14</b><span>języków interfejsu</span></div><div class="stat"><b>200+</b><span>testów jednostkowych</span></div></div><section>
+<div class="stats"><div class="stat"><b>6546/7002</b><span>sprawdzeń zaliczonych w pakiecie testów mGBA</span></div><div class="stat"><b>0</b><span>bloków <code>unsafe</code></span></div><div class="stat"><b>14</b><span>języków interfejsu</span></div><div class="stat"><b>298</b><span>testów w kodzie</span></div></div><section>
 <h2>O projekcie</h2>
 <div class="prose">
-<p>Większość emulatorów jest albo dokładna, ale surowa, albo ładna, ale niedbała. Kvarz celuje w jedno i drugie: zgodność sprawdzaną testami ze sprzętu oraz wygodę na co dzień. Nazwa pochodzi od kwarcu, czyli kryształu taktującego procesor ARM7TDMI z częstotliwością 16,78 MHz.</p>
+<p>Kvarz uruchamia gry z Game Boy Advance na komputerze. Zgodność z konsolą sprawdzają publiczne zestawy testów (między innymi mGBA i jsmolka), a okno programu ma wbudowane nagrywanie, cofanie i zmianę klawiszy. Nazwa pochodzi od kwarcu, czyli kryształu taktującego procesor ARM7TDMI z częstotliwością 16,78 MHz.</p>
 <p>Emulator nie zawiera gier ani BIOS-u konsoli. Wbudowany zamiennik BIOS-u został napisany na podstawie publicznej dokumentacji, więc nic nie trzeba doinstalowywać.</p>
 </div>
 </section><section>
 <h2>Co potrafi</h2>
-<div class="features"><div class="feature"><h3>Ostry obraz</h3><p>Skalowanie całkowite z filtrem na ułamkową resztę, do tego linie skanowania, siatka LCD i Scale2x.</p></div><div class="feature"><h3>Nagrywanie z mikrofonem</h3><p>Zapis do AVI bez zewnętrznych narzędzi. Mikrofon jest domyślnie wyłączony.</p></div><div class="feature"><h3>Cofanie i turbo</h3><p>Przewijanie gry wstecz o około 40 sekund i przyspieszenie od ×2 do ×16.</p></div><div class="feature"><h3>Zapisy z innych emulatorów</h3><p>Rozpoznaje zapisy z mGBA, VBA-M, No$GBA, DeSmuME i RetroArcha.</p></div><div class="feature"><h3>Łatki IPS, UPS, BPS</h3><p>Fanowskie tłumaczenia i modyfikacje nakładane w pamięci, bez zmiany pliku gry.</p></div><div class="feature"><h3>Kabel link przez sieć</h3><p>Eksperymentalne łączenie dwóch instancji po TCP.</p></div></div>
+<div class="features"><div class="feature"><h3>Ostry obraz</h3><p>Skalowanie całkowite z filtrem na ułamkową resztę, do tego linie skanowania, siatka LCD i Scale2x.</p></div><div class="feature"><h3>Nagrywanie z mikrofonem</h3><p>Zapis do AVI bez zewnętrznych narzędzi. Mikrofon jest domyślnie wyłączony.</p></div><div class="feature"><h3>Cofanie i turbo</h3><p>Przewijanie gry wstecz o około 40 sekund i przyspieszenie od ×2 do ×16.</p></div><div class="feature"><h3>Zapisy z innych emulatorów</h3><p>Wczytuje zapisy z baterii w formatach mGBA, VBA-M, No$GBA, DeSmuME i RetroArcha.</p></div><div class="feature"><h3>Łatki IPS, UPS, BPS</h3><p>Fanowskie tłumaczenia i modyfikacje nakładane w pamięci, bez zmiany pliku gry.</p></div><div class="feature"><h3>Kabel link przez sieć</h3><p>Eksperymentalne łączenie dwóch instancji po TCP.</p></div></div>
 </section><section>
 <h2>Zrzuty ekranu</h2>
 <div class="shots"><figure><a href="../assets/projekty/kvarz-welcome.png"><img class="shot" src="../assets/projekty/kvarz-welcome.png" width="1600" height="938" alt="Ekran startowy" loading="lazy"></a><figcaption>Ekran startowy</figcaption></figure><figure><a href="../assets/projekty/kvarz-settings.png"><img class="shot" src="../assets/projekty/kvarz-settings.png" width="1600" height="938" alt="Okno ustawień" loading="lazy"></a><figcaption>Ustawienia</figcaption></figure><figure><a href="../assets/projekty/kvarz-help.png"><img class="shot" src="../assets/projekty/kvarz-help.png" width="1600" height="938" alt="Lista przypisanych klawiszy" loading="lazy"></a><figcaption>Przypisania klawiszy</figcaption></figure><figure><a href="../assets/projekty/kvarz-debug.png"><img class="shot" src="../assets/projekty/kvarz-debug.png" width="1600" height="938" alt="Rejestry procesora i kafelki VRAM" loading="lazy"></a><figcaption>Podgląd rejestrów i pamięci VRAM</figcaption></figure></div>
@@ -61,6 +61,7 @@ cargo run --release -p kvarz-desktop -- gra.gba</pre>
 </section><section>
 <h2>Ograniczenia</h2>
 <div class="prose"><ul>
+<li>Import z No$GBA i jednego z układów RetroArcha powstał według dokumentacji i nie był sprawdzony na prawdziwych plikach.</li>
 <li>Kabel link nie był jeszcze sprawdzony z komercyjnymi grami dla dwóch osób.</li>
 <li>Wydania dla Linuksa i macOS pochodzą prosto z CI i nie były testowane ręcznie.</li>
 <li>Część przypadków z dokładnym liczeniem cykli nadal odbiega od sprzętu.</li>

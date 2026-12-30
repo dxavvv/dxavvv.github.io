@@ -40,11 +40,11 @@
 </div>
 <section>
 <h2>Co pokazuje</h2>
-<div class="features"><div class="feature"><h3>Pierwsza czy złożona</h3><p>Osobno obsłużone 0 i 1, które nie są ani jednym, ani drugim w zwykłym sensie.</p></div><div class="feature"><h3>Wszystkie dzielniki</h3><p>Lista dzielników wraz z ich liczbą.</p></div><div class="feature"><h3>Rozkład na czynniki</h3><p>Zapis potęgowy, na przykład 360 = 2³ · 3² · 5.</p></div><div class="feature"><h3>Historia</h3><p>Sześć ostatnio sprawdzonych liczb, zapamiętanych w przeglądarce.</p></div></div>
+<div class="features"><div class="feature"><h3>Pierwsza czy złożona</h3><p>Liczby 0 i 1 mają osobny komunikat, bo nie są ani pierwsze, ani złożone.</p></div><div class="feature"><h3>Wszystkie dzielniki</h3><p>Lista dzielników wraz z ich liczbą.</p></div><div class="feature"><h3>Rozkład na czynniki</h3><p>Zapis potęgowy, na przykład 360 = 2³ · 3² · 5.</p></div><div class="feature"><h3>Historia</h3><p>Sześć ostatnio sprawdzonych liczb, zapamiętanych w przeglądarce.</p></div></div>
 </section><section>
 <h2>Jak to działa</h2>
 <div class="prose">
-<p>Wystarczy szukać dzielników do √n: jeśli <code>n = a · b</code>, to mniejszy z czynników nie przekracza pierwiastka. Po wykluczeniu dwójki sprawdzane są już tylko liczby nieparzyste. Zakres kończy się na największej liczbie całkowitej, którą JavaScript przechowuje dokładnie (około 9 biliardów).</p>
+<p>Wystarczy szukać dzielników do √n: jeśli <code>n = a · b</code>, to mniejszy z czynników nie przekracza pierwiastka. Test pierwszości po wykluczeniu dwójki sprawdza już tylko liczby nieparzyste. Zakres kończy się na największej liczbie całkowitej, którą JavaScript przechowuje dokładnie (około 9 biliardów).</p>
 </div>
 <pre>function isPrime(n) {
     if (n &lt; 2) return false;

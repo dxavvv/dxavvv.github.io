@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Ksawery Tomczak</title>
+<meta name="description" content="Public repositories and projects: a GBA emulator, a LaTeX editor, logic puzzles, olympiad problems and tools.">
+<meta property="og:title" content="Projects · Ksawery Tomczak">
+<meta property="og:description" content="Public repositories and projects: a GBA emulator, a LaTeX editor, logic puzzles, olympiad problems and tools.">
+<meta property="og:url" content="https://dxavvv.github.io/projects/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#writing">Writing</a></li>
+      <li><a href="./" aria-current="page">Projects</a></li>
+      <li><a href="../#links">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <p class="eyebrow">Code</p>
+  <h1>Projects</h1>
+  <p class="lead">My public repositories: an emulator, a LaTeX editor, logic games, olympiad problems and a primality test.</p>
+  <div class="btns"><a class="btn" href="https://github.com/dxavvv?tab=repositories">All repositories on GitHub</a></div>
+</div>
+<div class="projects">
+<article class="project wide">
+  <div class="thumb"><img src="../assets/projects/kvarz-mic.png" alt="The Kvarz emulator window with its side panel" loading="lazy"></div>
+  <div class="body">
+    <p class="eyebrow">Emulator · Rust</p>
+    <h2><a href="kvarz.html">Kvarz</a></h2>
+    <p class="meta">A Game Boy Advance emulator written in Rust, without a single unsafe block.</p>
+    <ul class="tags"><li>Rust</li><li>egui</li><li>GPL-3.0</li></ul>
+  </div>
+</article>
+<article class="project">
+  <div class="thumb"><img src="../assets/projects/latex-editor.png" alt="The LaTeX editor with a page preview" loading="lazy"></div>
+  <div class="body">
+    <p class="eyebrow">Browser tool · JavaScript</p>
+    <h2><a href="latex-editor.html">LaTeX editor</a></h2>
+    <p class="meta">Code on the left, the typeset page on the right. No installation, no account.</p>
+    <ul class="tags"><li>React</li><li>KaTeX</li><li>MIT</li></ul>
+  </div>
+</article>
+<article class="project">
+  <div class="thumb"><img src="../assets/projects/logic-home.png" alt="Home page with the list of puzzles" loading="lazy"></div>
+  <div class="body">
+    <p class="eyebrow">Browser game · JavaScript</p>
+    <h2><a href="logic-puzzles.html">Logic puzzles</a></h2>
+    <p class="meta">27 logic games with puzzle generators. No installation, ads or account.</p>
+    <ul class="tags"><li>JavaScript</li><li>HTML and CSS</li><li>PWA</li></ul>
+  </div>
+</article>
+<article class="project">
+  <div class="thumb code" aria-hidden="true">f[r2] = max(f[r2],
+            f[r] + |r2 − r| + 1)
+
+O(n³) · dynamic programming</div>
+  <div class="body">
+    <p class="eyebrow">Algorithms · C++ and Python</p>
+    <h2><a href="agh-diamond-index.html">AGH Diamond Index</a></h2>
+    <p class="meta">Worked solutions to the computer science problems of the AGH Diamond Index olympiad, with the algorithm and complexity explained.</p>
+    <ul class="tags"><li>Python</li><li>C++17</li><li>Jupyter</li></ul>
+  </div>
+</article>
+<article class="project">
+  <div class="thumb"><img src="../assets/projects/prime.png" alt="Result for 360: divisors and factorisation" loading="lazy"></div>
+  <div class="body">
+    <p class="eyebrow">Browser tool · JavaScript</p>
+    <h2><a href="primality-test.html">Primality test</a></h2>
+    <p class="meta">Enter a number and check whether it is prime. All divisors and the factorisation are included.</p>
+    <ul class="tags"><li>JavaScript</li><li>HTML and CSS</li><li>no dependencies</li></ul>
+  </div>
+</article>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 there is still something left to write.</span>
+</footer>
+</body>
+</html>

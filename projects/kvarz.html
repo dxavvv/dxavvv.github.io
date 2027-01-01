@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvarz · Ksawery Tomczak</title>
+<meta name="description" content="A Game Boy Advance emulator written in Rust, without a single unsafe block.">
+<meta property="og:title" content="Kvarz · Ksawery Tomczak">
+<meta property="og:description" content="A Game Boy Advance emulator written in Rust, without a single unsafe block.">
+<meta property="og:url" content="https://dxavvv.github.io/projects/kvarz.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#writing">Writing</a></li>
+      <li><a href="./" aria-current="true">Projects</a></li>
+      <li><a href="../#links">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <a class="back" href="./">← All projects</a>
+  <p class="eyebrow">Emulator · Rust</p>
+  <h1>Kvarz</h1>
+  <p class="lead">A Game Boy Advance emulator written in Rust, without a single unsafe block.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>Rust</li><li>egui</li><li>GPL-3.0</li><li>Windows · Linux · macOS</li></ul></div>
+  <div class="btns"><a class="btn main" href="https://github.com/dxavvv/kvarz-gba/releases/latest">Download</a><a class="btn" href="https://dxavvv.github.io/kvarz-gba/">Project website</a><a class="btn" href="https://github.com/dxavvv/kvarz-gba">Code on GitHub</a></div>
+</div>
+<div class="stats"><div class="stat"><b>6687/7002</b><span>checks passed in the mGBA test suite</span></div><div class="stat"><b>0</b><span><code>unsafe</code> blocks</span></div><div class="stat"><b>14</b><span>interface languages</span></div><div class="stat"><b>336</b><span>tests in the code</span></div></div><section>
+<h2>About the project</h2>
+<div class="prose">
+<p>Kvarz runs Game Boy Advance games on a computer. Its compatibility with the console is checked with public test suites (among them mGBA and jsmolka), and the program has built-in recording, rewinding and key remapping. The name comes from quartz, the crystal that clocks the ARM7TDMI processor at 16.78 MHz.</p>
+<p>The emulator contains neither games nor the console BIOS. Its built-in BIOS replacement was written from public documentation, so nothing else has to be installed.</p>
+</div>
+</section><section>
+<h2>What it can do</h2>
+<div class="features"><div class="feature"><h3>Sharp picture</h3><p>Integer scaling with a filter for the fractional rest, plus scanlines, an LCD grid and Scale2x.</p></div><div class="feature"><h3>Recording with a microphone</h3><p>Saves to AVI without external tools. The microphone is off by default.</p></div><div class="feature"><h3>Rewind and turbo</h3><p>Rewinds the game by about 40 seconds and speeds it up from ×2 to ×16.</p></div><div class="feature"><h3>Saves from other emulators</h3><p>Loads battery saves in the formats of mGBA, VBA-M, No$GBA, DeSmuME and RetroArch.</p></div><div class="feature"><h3>IPS, UPS and BPS patches</h3><p>Fan translations and modifications are applied in memory, without changing the game file.</p></div><div class="feature"><h3>Link cable over the network</h3><p>Experimental connection of two instances over TCP.</p></div></div>
+</section><section>
+<h2>Screenshots</h2>
+<div class="shots"><figure><a href="../assets/projects/kvarz-welcome.png"><img class="shot" src="../assets/projects/kvarz-welcome.png" width="1600" height="938" alt="Start screen" loading="lazy"></a><figcaption>Start screen</figcaption></figure><figure><a href="../assets/projects/kvarz-settings.png"><img class="shot" src="../assets/projects/kvarz-settings.png" width="1600" height="938" alt="Settings window" loading="lazy"></a><figcaption>Settings</figcaption></figure><figure><a href="../assets/projects/kvarz-help.png"><img class="shot" src="../assets/projects/kvarz-help.png" width="1600" height="938" alt="List of assigned keys" loading="lazy"></a><figcaption>Key assignments</figcaption></figure><figure><a href="../assets/projects/kvarz-debug.png"><img class="shot" src="../assets/projects/kvarz-debug.png" width="1600" height="938" alt="CPU registers and VRAM tiles" loading="lazy"></a><figcaption>Register and VRAM viewer</figcaption></figure></div>
+</section><section>
+<h2>Structure and running it</h2>
+<div class="prose">
+<p>The emulator core (<code>gba-core</code>: processor, graphics, sound, memory) does not depend on the operating system. The window, sound output, gamepads and recording live in a separate package, <code>kvarz-desktop</code>.</p>
+</div>
+<pre>git clone https://github.com/dxavvv/kvarz-gba
+cd kvarz-gba
+cargo run --release -p kvarz-desktop -- game.gba</pre>
+</section><section>
+<h2>Limitations</h2>
+<div class="prose"><ul>
+<li>Importing from No$GBA and from one of the RetroArch layouts was written from documentation and has not been checked on real files.</li>
+<li>The link cable has not yet been checked with commercial two-player games.</li>
+<li>The Linux and macOS releases come straight from CI and have not been tested by hand.</li>
+<li>Some cases of exact cycle counting still differ from the hardware.</li>
+</ul>
+<p>The full list is in the <a href="https://github.com/dxavvv/kvarz-gba#accuracy-and-known-limitations">project README</a>.</p></div>
+</section>
+<div class="pager">
+  <a href="primality-test.html">← Primality test</a>
+  <a href="latex-editor.html">LaTeX editor →</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 there is still something left to write.</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX editor · Ksawery Tomczak</title>
+<meta name="description" content="Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.">
+<meta property="og:title" content="LaTeX editor · Ksawery Tomczak">
+<meta property="og:description" content="Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.">
+<meta property="og:url" content="https://dxavvv.github.io/projects/latex-editor.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#writing">Writing</a></li>
+      <li><a href="./" aria-current="true">Projects</a></li>
+      <li><a href="../#links">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <a class="back" href="./">← All projects</a>
+  <p class="eyebrow">Browser tool · JavaScript</p>
+  <h1>LaTeX editor</h1>
+  <p class="lead">Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>JavaScript</li><li>React</li><li>KaTeX</li><li>MIT</li></ul></div>
+  <div class="btns"><a class="btn main" href="https://dxavvv.github.io/latex-editor/">Try it</a><a class="btn" href="https://github.com/dxavvv/latex-editor">Code on GitHub</a></div>
+</div>
+<section>
+<h2>What it can do</h2>
+<div class="features"><div class="feature"><h3>Live preview</h3><p>The page changes as you type. Double-click a paragraph to jump to that place in the code.</p></div><div class="feature"><h3>Mathematics</h3><p>Formulas are typeset by KaTeX, also with your own <code>\newcommand</code> and <code>\DeclareMathOperator</code>.</p></div><div class="feature"><h3>Numbering and references</h3><p>Sections, theorems, equations, tables, table of contents, <code>\ref</code> and <code>\cite</code>.</p></div><div class="feature"><h3>Warnings with line numbers</h3><p>An unknown command does not break the preview: it goes on a list and its content stays.</p></div><div class="feature"><h3>Several files</h3><p>Open them together and <code>\input</code> joins them. The text is saved in the browser.</p></div><div class="feature"><h3>PDF</h3><p>Through the print dialog. The babel package with the polish option gives Polish headings.</p></div></div>
+<div style="margin-top:28px"><a href="../assets/projects/latex-editor.png"><img class="shot" src="../assets/projects/latex-editor.png" width="1440" height="900" alt="The editor: LaTeX code on the left, the typeset page on the right" loading="lazy"></a></div>
+</section><section>
+<h2>How it works</h2>
+<div class="prose">
+<p>The unified-latex library parses the code into a tree. The renderer walks through it, numbers what needs numbering and builds an HTML page, while formulas go to KaTeX exactly as written. Everything is computed in the background (a Web Worker), so typing does not stutter even in a long document. The text never leaves the computer.</p>
+</div>
+</section><section>
+<h2>What it does not do</h2>
+<div class="prose">
+<p>It is not a TeX engine. Line and page breaks differ from <code>pdflatex</code>, TikZ drawings and images are only marked with a frame, <code>.bib</code> files are not read, and a very long paper needs a few seconds for the first rendering. Before submitting anything, compile it with a real TeX.</p>
+</div>
+</section>
+<div class="pager">
+  <a href="kvarz.html">← Kvarz</a>
+  <a href="logic-puzzles.html">Logic puzzles →</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 there is still something left to write.</span>
+</footer>
+</body>
+</html>

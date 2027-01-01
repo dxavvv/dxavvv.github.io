@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGH Diamond Index · Ksawery Tomczak</title>
+<meta name="description" content="Worked solutions to the computer science problems of the AGH Diamond Index olympiad, with the algorithm and complexity explained.">
+<meta property="og:title" content="AGH Diamond Index · Ksawery Tomczak">
+<meta property="og:description" content="Worked solutions to the computer science problems of the AGH Diamond Index olympiad, with the algorithm and complexity explained.">
+<meta property="og:url" content="https://dxavvv.github.io/projects/agh-diamond-index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#writing">Writing</a></li>
+      <li><a href="./" aria-current="true">Projects</a></li>
+      <li><a href="../#links">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <a class="back" href="./">← All projects</a>
+  <p class="eyebrow">Algorithms · C++ and Python</p>
+  <h1>AGH Diamond Index</h1>
+  <p class="lead">Worked solutions to the computer science problems of the AGH Diamond Index olympiad, with the algorithm and complexity explained.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>Python</li><li>C++17</li><li>Jupyter</li></ul></div>
+  <div class="btns"><a class="btn main" href="https://github.com/dxavvv/AGH-informatics-competition#problems">Browse the problems</a><a class="btn" href="https://github.com/dxavvv/AGH-informatics-competition">Code on GitHub</a></div>
+</div>
+<div class="stats"><div class="stat"><b>70</b><span>solved problems</span></div><div class="stat"><b>9</b><span>editions between 2017/18 and 2026/27 (without 2021/22)</span></div><div class="stat"><b>2</b><span>languages: C++ and Python</span></div><div class="stat"><b>1 and 3</b><span>stages of the olympiad</span></div></div><section>
+<h2>What comes with every problem</h2>
+<div class="features"><div class="feature"><h3>Explanation</h3><p>A summary of the problem, the intuition, the algorithm, a short justification, a step-by-step example and edge cases.</p></div><div class="feature"><h3>Code in two languages</h3><p>Commented solutions in C++17 and Python 3.</p></div><div class="feature"><h3>Notebook and PDF</h3><p>The same material to run in Jupyter or read offline.</p></div><div class="feature"><h3>Complexity plot</h3><p>Time and memory of the solution against reference classes.</p></div></div>
+</section><section>
+<h2>Example: Labyrinth (2022/23)</h2>
+<div class="prose">
+<p>You have to cross a labyrinth moving only up, down and right, and visit as many chambers as possible. Since you cannot go back, in every column you cover one continuous vertical segment and then step to the right. Dynamic programming over the columns is therefore enough.</p>
+</div>
+<pre>for c in range(n):
+    g = [MINUS] * n
+    for r in range(n):
+        if f[r] == MINUS or not is_free(r, c):
+            continue
+        # vertical move from r to r2 through free cells
+        for direction in (1, -1):
+            r2 = r
+            while 0 &lt;= r2 &lt; n and is_free(r2, c):
+                cost = f[r] + abs(r2 - r)
+                if c == n - 1:
+                    if r2 == n - 1:
+                        g[r2] = max(g[r2], cost)
+                elif is_free(r2, c + 1):
+                    g[r2] = max(g[r2], cost + 1)  # +1: the step to the right
+                r2 += direction
+    f = g</pre>
+<div class="prose" style="margin-top:18px"><p><a href="https://github.com/dxavvv/AGH-informatics-competition/blob/main/2022-23/stage-1/task4-labyrinth/explanation.md">The full explanation of this problem →</a></p></div>
+</section><section>
+<h2>State of the solutions</h2>
+<div class="prose"><ul>
+<li>All 70 Python solutions give the correct result on the example from the explanation. They have not been checked on the full tests of the olympiad.</li>
+<li>The C++ files have not been compiled or tested yet, so they may need corrections.</li>
+<li>The justifications are brief and do not replace full proofs.</li>
+<li>Stage 2 is mathematics, which is why it is not here.</li>
+</ul></div>
+</section>
+<div class="pager">
+  <a href="logic-puzzles.html">← Logic puzzles</a>
+  <a href="primality-test.html">Primality test →</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 there is still something left to write.</span>
+</footer>
+</body>
+</html>

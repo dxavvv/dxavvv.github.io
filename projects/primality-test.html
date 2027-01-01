@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primality test · Ksawery Tomczak</title>
+<meta name="description" content="Enter a number and check whether it is prime. All divisors and the factorisation are included.">
+<meta property="og:title" content="Primality test · Ksawery Tomczak">
+<meta property="og:description" content="Enter a number and check whether it is prime. All divisors and the factorisation are included.">
+<meta property="og:url" content="https://dxavvv.github.io/projects/primality-test.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="../">K<span>.</span>Tomczak</a>
+    <ul>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../#writing">Writing</a></li>
+      <li><a href="./" aria-current="true">Projects</a></li>
+      <li><a href="../#links">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <a class="back" href="./">← All projects</a>
+  <p class="eyebrow">Browser tool · JavaScript</p>
+  <h1>Primality test</h1>
+  <p class="lead">Enter a number and check whether it is prime. All divisors and the factorisation are included.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>JavaScript</li><li>HTML and CSS</li><li>no dependencies</li><li>MIT</li></ul></div>
+  <div class="btns"><a class="btn main" href="https://dxavvv.github.io/prime-number-tester/">Try it</a><a class="btn" href="https://github.com/dxavvv/prime-number-tester">Code on GitHub</a></div>
+</div>
+<section>
+<h2>What it shows</h2>
+<div class="features"><div class="feature"><h3>Prime or composite</h3><p>The numbers 0 and 1 have their own message, because they are neither prime nor composite.</p></div><div class="feature"><h3>All divisors</h3><p>The list of divisors and how many there are.</p></div><div class="feature"><h3>Factorisation</h3><p>Written with powers, for example 360 = 2³ · 3² · 5.</p></div><div class="feature"><h3>History</h3><p>The last six numbers checked, remembered in the browser.</p></div></div>
+</section><section>
+<h2>How it works</h2>
+<div class="prose">
+<p>It is enough to look for divisors up to √n: if <code>n = a · b</code>, the smaller factor does not exceed the square root. After ruling out 2, the primality test checks only odd numbers. The range ends at the largest integer that JavaScript stores exactly (about 9 quadrillion).</p>
+</div>
+<pre>function isPrime(n) {
+    if (n &lt; 2) return false;
+    if (n === 2) return true;
+    if (n % 2 === 0) return false;
+    const limit = Math.floor(Math.sqrt(n));
+    for (let i = 3; i &lt;= limit; i += 2) {
+        if (n % i === 0) return false;
+    }
+    return true;
+}</pre>
+</section><section>
+<h2>Example for 360</h2>
+<div class="narrow"><a href="../assets/projects/prime.png"><img class="shot" src="../assets/projects/prime.png" width="900" height="1100" alt="Result for 360: divisors and factorisation" loading="lazy"></a></div>
+</section>
+<div class="pager">
+  <a href="agh-diamond-index.html">← AGH Diamond Index</a>
+  <a href="kvarz.html">Kvarz →</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Ksawery Tomczak</span>
+  <span>∀ ε &gt; 0 there is still something left to write.</span>
+</footer>
+</body>
+</html>

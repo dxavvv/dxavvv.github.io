@@ -1,87 +1,13 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diamentowy Indeks AGH · Ksawery Tomczak</title>
-<meta name="description" content="Opracowania zadań z informatyki z olimpiady „O Diamentowy Indeks AGH”, z omówieniem algorytmu i złożoności.">
-<meta property="og:title" content="Diamentowy Indeks AGH · Ksawery Tomczak">
-<meta property="og:description" content="Opracowania zadań z informatyki z olimpiady „O Diamentowy Indeks AGH”, z omówieniem algorytmu i złożoności.">
-<meta property="og:url" content="https://dxavvv.github.io/projekty/diamentowy-indeks-agh.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<title>Page moved · Ksawery Tomczak</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../projects/agh-diamond-index.html">
+<link rel="canonical" href="https://dxavvv.github.io/projects/agh-diamond-index.html">
 </head>
 <body>
-
-<header class="wrap">
-  <nav>
-    <a class="logo" href="../">K<span>.</span>Tomczak</a>
-    <ul>
-      <li><a href="../#o-mnie">O mnie</a></li>
-      <li><a href="../#publikacje">Publikacje</a></li>
-      <li><a href="../#teksty">Teksty</a></li>
-      <li><a href="./" aria-current="true">Projekty</a></li>
-      <li><a href="../#linki">Linki</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main class="wrap">
-<div class="page-head">
-  <a class="back" href="./">← Wszystkie projekty</a>
-  <p class="eyebrow">Algorytmika · C++ i Python</p>
-  <h1>Diamentowy Indeks AGH</h1>
-  <p class="lead">Opracowania zadań z informatyki z olimpiady „O Diamentowy Indeks AGH”, z omówieniem algorytmu i złożoności.</p>
-  <div style="margin-top:20px"><ul class="tags"><li>Python</li><li>C++17</li><li>Jupyter</li></ul></div>
-  <div class="btns"><a class="btn main" href="https://github.com/dxavvv/AGH-informatics-competition#lista-zadań">Przeglądaj zadania</a><a class="btn" href="https://github.com/dxavvv/AGH-informatics-competition">Kod na GitHubie</a></div>
-</div>
-<div class="stats"><div class="stat"><b>70</b><span>rozwiązanych zadań</span></div><div class="stat"><b>9</b><span>edycji między 2017/18 a 2026/27 (bez 2021/22)</span></div><div class="stat"><b>2</b><span>języki: C++ i Python</span></div><div class="stat"><b>I i III</b><span>etap olimpiady</span></div></div><section>
-<h2>Co jest przy każdym zadaniu</h2>
-<div class="features"><div class="feature"><h3>Wyjaśnienie</h3><p>Skrót treści, intuicja, algorytm, krótkie uzasadnienie, przykład krok po kroku i przypadki brzegowe.</p></div><div class="feature"><h3>Kod w dwóch językach</h3><p>Rozwiązania w C++17 i Pythonie 3 z komentarzami po polsku.</p></div><div class="feature"><h3>Notebook i PDF</h3><p>Ten sam materiał do uruchomienia w Jupyterze albo do czytania offline.</p></div><div class="feature"><h3>Wykres złożoności</h3><p>Czas i pamięć rozwiązania na tle klas odniesienia.</p></div></div>
-</section><section>
-<h2>Przykład: Labirynt (2022/23)</h2>
-<div class="prose">
-<p>Trzeba przejść przez labirynt, ruszając się tylko w górę, w dół i w prawo, i odwiedzić jak najwięcej komnat. Skoro nie można się cofać, w każdej kolumnie pokonuje się jeden ciągły odcinek pionowy, a potem robi krok w prawo. Wystarczy więc programowanie dynamiczne po kolumnach.</p>
-</div>
-<pre>for c in range(n):
-    g = [MINUS] * n
-    for r in range(n):
-        if f[r] == MINUS or not wolne(r, c):
-            continue
-        # pionowy przejazd z r do r2 po wolnych polach
-        for kierunek in (1, -1):
-            r2 = r
-            while 0 &lt;= r2 &lt; n and wolne(r2, c):
-                koszt = f[r] + abs(r2 - r)
-                if c == n - 1:
-                    if r2 == n - 1:
-                        g[r2] = max(g[r2], koszt)
-                elif wolne(r2, c + 1):
-                    g[r2] = max(g[r2], koszt + 1)  # +1: wejście w prawo
-                r2 += kierunek
-    f = g</pre>
-<div class="prose" style="margin-top:18px"><p><a href="https://github.com/dxavvv/AGH-informatics-competition/blob/main/2022-23/etap-1/zad4-labirynt/wyjasnienie.md">Pełne omówienie tego zadania →</a></p></div>
-</section><section>
-<h2>Stan opracowań</h2>
-<div class="prose"><ul>
-<li>Wszystkie 70 rozwiązań w Pythonie daje poprawny wynik na przykładzie z omówienia. Na pełnych testach olimpiady nie były sprawdzane.</li>
-<li>Pliki C++ nie były jeszcze kompilowane ani testowane, więc mogą wymagać poprawek.</li>
-<li>Uzasadnienia są zwięzłe i nie zastępują pełnych dowodów.</li>
-<li>Etap II to matematyka, dlatego go tu nie ma.</li>
-</ul></div>
-</section>
-<div class="pager">
-  <a href="lamiglowki.html">← Łamigłówki logiczne</a>
-  <a href="test-pierwszosci.html">Test pierwszości →</a>
-</div>
-</main>
-
-<footer class="wrap">
-  <span>© 2026 Ksawery Tomczak</span>
-  <span>∀ ε &gt; 0 jest jeszcze coś do napisania.</span>
-</footer>
+<p>This page has moved: <a href="../projects/agh-diamond-index.html">https://dxavvv.github.io/projects/agh-diamond-index.html</a></p>
 </body>
 </html>

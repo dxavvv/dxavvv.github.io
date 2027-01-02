@@ -38,7 +38,7 @@
   <div style="margin-top:20px"><ul class="tags"><li>Rust</li><li>egui</li><li>GPL-3.0</li><li>Windows · Linux · macOS</li></ul></div>
   <div class="btns"><a class="btn main" href="https://github.com/dxavvv/kvarz-gba/releases/latest">Download</a><a class="btn" href="https://dxavvv.github.io/kvarz-gba/">Project website</a><a class="btn" href="https://github.com/dxavvv/kvarz-gba">Code on GitHub</a></div>
 </div>
-<div class="stats"><div class="stat"><b>6687/7002</b><span>checks passed in the mGBA test suite</span></div><div class="stat"><b>0</b><span><code>unsafe</code> blocks</span></div><div class="stat"><b>14</b><span>interface languages</span></div><div class="stat"><b>336</b><span>tests in the code</span></div></div><section>
+<div class="stats"><div class="stat"><b>6997/7002</b><span>checks passed in the mGBA test suite (current source)</span></div><div class="stat"><b>0</b><span><code>unsafe</code> blocks</span></div><div class="stat"><b>14</b><span>interface languages</span></div><div class="stat"><b>338</b><span>tests in the code</span></div></div><section>
 <h2>About the project</h2>
 <div class="prose">
 <p>Kvarz runs Game Boy Advance games on a computer. Its compatibility with the console is checked with public test suites (among them mGBA and jsmolka), and the program has built-in recording, rewinding and key remapping. The name comes from quartz, the crystal that clocks the ARM7TDMI processor at 16.78 MHz.</p>
@@ -64,7 +64,7 @@ cargo run --release -p kvarz-desktop -- game.gba</pre>
 <li>Importing from No$GBA and from one of the RetroArch layouts was written from documentation and has not been checked on real files.</li>
 <li>The link cable has not yet been checked with commercial two-player games.</li>
 <li>The Linux and macOS releases come straight from CI and have not been tested by hand.</li>
-<li>Some cases of exact cycle counting still differ from the hardware.</li>
+<li>The last release, 0.2.2, is older than the timing work behind the score above and passes 6687 of the checks.</li>
 </ul>
 <p>The full list is in the <a href="https://github.com/dxavvv/kvarz-gba#accuracy-and-known-limitations">project README</a>.</p></div>
 </section>

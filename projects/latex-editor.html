@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LaTeX editor · Ksawery Tomczak</title>
-<meta name="description" content="Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.">
+<meta name="description" content="Write LaTeX in the browser and get a real PDF. TeX runs on your own computer, with no installation and no account.">
 <meta property="og:title" content="LaTeX editor · Ksawery Tomczak">
-<meta property="og:description" content="Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.">
+<meta property="og:description" content="Write LaTeX in the browser and get a real PDF. TeX runs on your own computer, with no installation and no account.">
 <meta property="og:url" content="https://dxavvv.github.io/projects/latex-editor.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%88%9E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,24 +34,28 @@
   <a class="back" href="./">← All projects</a>
   <p class="eyebrow">Browser tool · JavaScript</p>
   <h1>LaTeX editor</h1>
-  <p class="lead">Write LaTeX on the left and see the page on the right at once. In the browser, with no installation and no account.</p>
-  <div style="margin-top:20px"><ul class="tags"><li>JavaScript</li><li>React</li><li>KaTeX</li><li>MIT</li></ul></div>
+  <p class="lead">Write LaTeX in the browser and get a real PDF. TeX runs on your own computer, with no installation and no account.</p>
+  <div style="margin-top:20px"><ul class="tags"><li>JavaScript</li><li>React</li><li>WebAssembly</li><li>TeX Live 2026</li><li>MIT</li></ul></div>
   <div class="btns"><a class="btn main" href="https://dxavvv.github.io/latex-editor/">Try it</a><a class="btn" href="https://github.com/dxavvv/latex-editor">Code on GitHub</a></div>
 </div>
 <section>
 <h2>What it can do</h2>
-<div class="features"><div class="feature"><h3>Live preview</h3><p>The page changes as you type. Double-click a paragraph to jump to that place in the code.</p></div><div class="feature"><h3>Mathematics</h3><p>Formulas are typeset by KaTeX, also with your own <code>\newcommand</code> and <code>\DeclareMathOperator</code>.</p></div><div class="feature"><h3>Numbering and references</h3><p>Sections, theorems, equations, tables, table of contents, <code>\ref</code> and <code>\cite</code>.</p></div><div class="feature"><h3>Warnings with line numbers</h3><p>An unknown command does not break the preview: it goes on a list and its content stays.</p></div><div class="feature"><h3>Several files</h3><p>Open them together and <code>\input</code> joins them. The text is saved in the browser.</p></div><div class="feature"><h3>PDF</h3><p>Through the print dialog. The babel package with the polish option gives Polish headings.</p></div></div>
-<div style="margin-top:28px"><a href="../assets/projects/latex-editor.png"><img class="shot" src="../assets/projects/latex-editor.png" width="1440" height="900" alt="The editor: LaTeX code on the left, the typeset page on the right" loading="lazy"></a></div>
+<div class="features"><div class="feature"><h3>Real TeX</h3><p>pdfLaTeX, XeLaTeX and BibTeX from TeX Live 2026, with 3869 packages loaded when a document asks for them: TikZ, Beamer, siunitx, biblatex and more.</p></div><div class="feature"><h3>Two previews</h3><p>The finished PDF, and a quick preview that follows every key while TeX is still working.</p></div><div class="feature"><h3>Source and page</h3><p>Double-click the page to reach the source, press Ctrl+Alt+J in the source to reach the page.</p></div><div class="feature"><h3>Projects</h3><p>Folders, pictures and <code>.bib</code> files. Opens a <code>.zip</code> exported from Overleaf and saves one.</p></div><div class="feature"><h3>Writing help</h3><p>Suggestions for commands, labels, citations and packages, and errors in plain words at the line where they are.</p></div><div class="feature"><h3>History and offline work</h3><p>Earlier versions can be compared and restored. What has been loaded once also works without a network.</p></div></div>
+<div style="margin-top:28px"><a href="../assets/projects/latex-editor.png"><img class="shot" src="../assets/projects/latex-editor.png" width="1440" height="900" alt="The editor: project files and LaTeX source on the left, the finished PDF on the right" loading="lazy"></a></div>
 </section><section>
 <h2>How it works</h2>
 <div class="prose">
-<p>The unified-latex library parses the code into a tree. The renderer walks through it, numbers what needs numbering and builds an HTML page, while formulas go to KaTeX exactly as written. Everything is computed in the background (a Web Worker), so typing does not stutter even in a long document. The text never leaves the computer.</p>
+<p>The TeX programs are compiled to WebAssembly (the Siglum and BusyTeX projects) and run in the background of the page. Packages are fetched from the site one by one when a document needs them, and then stay in the browser. After the first run only what has changed is done again. Your files are never uploaded.</p>
+<p>The quick preview does not use TeX: unified-latex parses the source and KaTeX sets the formulas, so it can keep up with typing.</p>
 </div>
 </section><section>
 <h2>What it does not do</h2>
-<div class="prose">
-<p>It is not a TeX engine. Line and page breaks differ from <code>pdflatex</code>, TikZ drawings and images are only marked with a frame, <code>.bib</code> files are not read, and a very long paper needs a few seconds for the first rendering. Before submitting anything, compile it with a real TeX.</p>
-</div>
+<div class="prose"><ul>
+<li>Several people cannot edit one document at the same time. If you need that, Overleaf is the better choice.</li>
+<li>Projects are stored in one browser, so download a <code>.zip</code> of anything that matters.</li>
+<li>There is no Biber, LuaLaTeX or <code>makeindex</code>, and no packages that need <code>--shell-escape</code>, such as minted.</li>
+<li>The first visit downloads about 20 MB. So far it has been tested only in Microsoft Edge.</li>
+</ul></div>
 </section>
 <div class="pager">
   <a href="kvarz.html">← Kvarz</a>
